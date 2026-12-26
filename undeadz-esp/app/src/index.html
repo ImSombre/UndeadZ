@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApocalypseCraft ESP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- icon defs (Lucide) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m11 19-6-6"/><path d="m5 21-2-2"/><path d="m8 16-4 4"/><path d="M9.5 17.5 20.414 6.586A2 2 0 0021 5.172V3h-2.172a2 2 0 00-1.414.586L6.5 14.5"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 17A12 12 0 0 1 17 5"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="i-crosshair2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></symbol>
+    <symbol id="i-recoil" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z"/><path d="M16 8 2 22"/><path d="M17.488 15H9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-skull2" viewBox="0 0 24 24"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+  </defs></svg>
+
+  <!-- Update banner -->
+  <div class="update-bar" id="update-bar" style="display:none">
+    <span id="update-text">Mise à jour <b id="update-version"></b> — téléchargement...</span>
+    <div id="update-progress-bar" class="upb"><div id="update-progress-fill"></div></div>
+    <button class="update-btn" id="update-install" style="display:none">Installer</button>
+    <button class="update-dismiss" id="update-dismiss">✕</button>
+  </div>
+
+  <!-- License gate -->
+  <div id="license-gate" class="license-gate" style="display:none">
+    <div class="lg-logo"><svg class="ic"><use href="#i-eye"/></svg></div>
+    <div class="lg-title">ApocalypseCraft ESP</div>
+    <div class="lg-msg" id="license-msg">Entrez votre clé de licence</div>
+    <input type="text" id="license-input" placeholder="XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off">
+    <button id="license-btn">Activer</button>
+    <div class="lg-expiry" id="license-expiry"></div>
+  </div>
+
+  <div class="app">
+    <div class="shell">
+
+      <!-- Titlebar -->
+      <div class="tb" id="titlebar">
+        <div class="brand">
+          <div class="logo"><svg class="ic"><use href="#i-eye"/></svg></div>
+          <div class="bt"><b>ApocalypseCraft ESP</b><small>Utility</small></div>
+          <span class="vchip">v4.15.2</span>
+        </div>
+        <div class="sp"></div>
+        <div class="psel" id="active-profile"><span class="pd"></span>
+          <div class="psel-txt"><span class="pt" id="active-profile-name">Défaut</span><span class="ps">Profil actif</span></div>
+        </div>
+        <div class="mcc"><svg class="ic"><use href="#i-gamepad"/></svg> 1.20.1 Forge</div>
+        <div class="usr"><div class="av" id="user-av">?</div><div class="ui"><b id="user-name">Invité</b><span class="rk" id="user-rank">LICENCE</span></div></div>
+        <div class="wbs"><button class="wb" id="btn-min"><svg class="ic"><use href="#i-minus"/></svg></button><button class="wb cl" id="btn-close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      </div>
+
+      <div class="main">
+        <!-- Sidebar -->
+        <div class="side">
+          <div class="scat">Catégories</div>
+          <div class="nav on" data-cat="visuals"><svg class="ic ni"><use href="#i-eye"/></svg> Visuals</div>
+          <div class="nav" data-cat="combat"><svg class="ic ni"><use href="#i-sword"/></svg> Combat</div>
+          <div class="nav" data-cat="mouvement"><svg class="ic ni"><use href="#i-run"/></svg> Mouvement</div>
+          <div class="nav" data-cat="monde"><svg class="ic ni"><use href="#i-cube"/></svg> Monde</div>
+          <div class="nav" data-cat="loot"><svg class="ic ni"><use href="#i-box"/></svg> Loot ESP</div>
+          <div class="scat">Système</div>
+          <div class="nav" data-cat="apparence"><svg class="ic ni"><use href="#i-palette"/></svg> Apparence</div>
+          <div class="nav" data-cat="securite"><svg class="ic ni"><use href="#i-shield"/></svg> Sécurité</div>
+          <div class="nav" data-cat="config"><svg class="ic ni"><use href="#i-gear"/></svg> Config</div>
+
+          <div class="sfoot">
+            <div class="ijc">
+              <div class="ijs"><span class="rp" id="inj-dot"></span> <span id="status" class="status">En attente...</span></div>
+              <button class="ijb" id="btn-inject"><svg class="ic"><use href="#i-target"/></svg> <span>Injecter</span></button>
+              <div id="panic-badge" class="panic-badge" style="display:none">PANIC MODE</div>
+              <div class="mst">
+                <div class="m"><b id="stat-players">—</b><small>Joueurs</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+
+          <!-- ============ VISUALS ============ -->
+          <div class="cat-panel on" data-panel="visuals">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-eye"/></svg></div><div><h2>Visuals</h2><p>ESP, radar & overlays</p></div></div>
+
+              <div class="st">ESP Joueurs</div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-box"/></svg></span><span class="fm"><b>Boxes</b></span><input type="checkbox" id="chk-boxes"><span class="sw"></span></label>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-signal"/></svg></span><span class="fm"><b>Tracers</b></span><input type="checkbox" id="chk-tracers"><span class="sw"></span></label>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-bone"/></svg></span><span class="fm"><b>Squelette</b></span><input type="checkbox" id="chk-skeleton"><span class="sw"></span></label>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-heart"/></svg></span><span class="fm"><b>Barre de vie</b></span><input type="checkbox" id="chk-health"><span class="sw"></span></label>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-tag"/></svg></span><span class="fm"><b>Noms</b></span><input type="checkbox" id="chk-names"><span class="sw"></span></label>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-ruler"/></svg></span><span class="fm"><b>Distance</b></span><input type="checkbox" id="chk-dist"><span class="sw"></span></label>
+
+              <div class="st">Réglages</div>
+              <div class="sl"><div class="sh"><span class="sn"><svg class="ic si"><use href="#i-ruler"/></svg>Distance max</span><span class="sv" id="val-dist">200</span></div><div class="trk-wrap"><input type="range" min="10" max="500" value="200" id="sl-dist"></div></div>
+              <div class="sl"><div class="sh"><span class="sn"><svg class="ic si"><use href="#i-pencil"/></svg>Épaisseur lignes</span><span class="sv" id="val-lw">2</span></div><div class="trk-wrap"><input type="range" min="1" max="5" step="0.5" value="2" id="sl-lw"></div></div>
+              <div class="selrow">
+                <div class="selg"><span>Style box</span><select id="sel-boxstyle"><option value="corner">Corner</option><option value="full">Full</option><option value="filled">Filled</option></select></div>
+                <div class="selg"><span>Tracer depuis</span><select id="sel-tracer-origin"><option value="bottom">Bas</option><option value="center">Centre</option></select></div>
+              </div>
+              <div class="colors">
+                <div class="col-item"><input type="color" id="col-close" value="#FF3333"><span>Proche</span></div>
+                <div class="col-item"><input type="color" id="col-mid" value="#FFCC00"><span>Moyen</span></div>
+                <div class="col-item"><input type="color" id="col-far" value="#33FF33"><span>Loin</span></div>
+                <div class="mini-input"><label>Proche &lt;</label><input type="number" id="in-close-d" value="10" min="1" max="100"><span>m</span></div>
+                <div class="mini-input"><label>Loin &gt;</label><input type="number" id="in-far-d" value="30" min="10" max="500"><span>m</span></div>
+              </div>
+
+              <div class="st">Overlays</div>
+              <div class="grid2">
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-chart"/></svg></span><span class="fm"><b>Stats overlay</b></span><input type="checkbox" id="chk-stats"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-crosshair2"/></svg></span><span class="fm"><b>Crosshair</b></span><input type="checkbox" id="chk-crosshair"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Target info</b></span><input type="checkbox" id="chk-target-info"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Aim indicator</b></span><input type="checkbox" id="chk-aim-indicator"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-skull2"/></svg></span><span class="fm"><b>Kill feed</b></span><input type="checkbox" id="chk-killfeed"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-sword"/></svg></span><span class="fm"><b>Weapon indicator</b></span><input type="checkbox" id="chk-weapon"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-box"/></svg></span><span class="fm"><b>Équipement (stuff)</b><small>Armure équipée par pièce, couleur = protection</small></span><input type="checkbox" id="chk-equipment" checked><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-eye"/></svg></span><span class="fm"><b>Détecteur invisibles</b><small>Marque en rouge les joueurs cachés / vanish qui fuitent</small></span><input type="checkbox" id="chk-ghost" checked><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-eye"/></svg></span><span class="fm"><b>Zoom</b><small>Maintiens la touche C pour zoomer</small></span><input type="checkbox" id="chk-zoom"><span class="sw"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ COMBAT ============ -->
+          <div class="cat-panel" data-panel="combat">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-sword"/></svg></div><div><h2>Combat</h2><p>Aimbot & assistance de tir</p></div></div>
+
+              <div class="st">Aimbot</div>
+              <div class="grid2">
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Activer</b><small>Maintenir clic droit</small></span><input type="checkbox" id="chk-aimbot"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Sticky aim</b></span><input type="checkbox" id="chk-sticky"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Auto-switch</b></span><input type="checkbox" id="chk-autoswitch"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-heart"/></svg></span><span class="fm"><b>Priority low HP</b></span><input type="checkbox" id="chk-priority-hp"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-heart"/></svg></span><span class="fm"><b>Low HP alert</b></span><input type="checkbox" id="chk-low-hp-alert"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-speaker"/></svg></span><span class="fm"><b>Hit sound</b></span><input type="checkbox" id="chk-hit-sound"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-eye"/></svg></span><span class="fm"><b>Wall check</b><small>Ignore les cibles derrière les murs</small></span><input type="checkbox" id="chk-wall-check" checked><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Silent aim</b><small>Vise la cible au tir sans bouger la caméra · exp.</small></span><input type="checkbox" id="chk-silentaim"><span class="sw"></span></label>
+              </div>
+
+              <div class="st">Cible</div>
+              <div class="radio-row">
+                <label class="radio-pill active" data-val="closest"><input type="radio" name="aim-target" value="closest" checked> Viseur</label>
+                <label class="radio-pill" data-val="head"><input type="radio" name="aim-target" value="head"> Tête</label>
+                <label class="radio-pill" data-val="chest"><input type="radio" name="aim-target" value="chest"> Poitrine</label>
+                <label class="radio-pill" data-val="body"><input type="radio" name="aim-target" value="body"> Corps</label>
+              </div>
+
+              <div class="grid2">
+                <div class="sl"><div class="sh"><span class="sn">Portée</span><span class="sv" id="val-range">50</span></div><div class="trk-wrap"><input type="range" min="5" max="200" value="50" id="sl-range"></div></div>
+                <div class="sl"><div class="sh"><span class="sn">Lissage</span><span class="sv" id="val-smooth">0.75</span></div><div class="trk-wrap"><input type="range" min="0" max="0.95" step="0.05" value="0.75" id="sl-smooth"></div></div>
+                <div class="sl"><div class="sh"><span class="sn">Jitter</span><span class="sv" id="val-jitter">1.5</span></div><div class="trk-wrap"><input type="range" min="0" max="5" step="0.1" value="1.5" id="sl-jitter"></div></div>
+                <div class="sl"><div class="sh"><span class="sn">FOV</span><span class="sv" id="val-fov">90°</span></div><div class="trk-wrap"><input type="range" min="1" max="360" value="90" id="sl-fov"></div></div>
+                <div class="sl"><div class="sh"><span class="sn">Prédiction (lead)</span><span class="sv" id="val-lead">0.05</span></div><div class="trk-wrap"><input type="range" min="0" max="0.5" step="0.01" value="0.05" id="sl-lead"></div></div>
+                <div class="sl"><div class="sh"><span class="sn">Ratés (anti-suspicion)</span><span class="sv" id="val-miss">10%</span></div><div class="trk-wrap"><input type="range" min="0" max="40" step="1" value="10" id="sl-miss"></div></div>
+              </div>
+
+              <div class="st">Triggerbot <span class="modtag">TaC:Z</span></div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Activer</b></span><input type="checkbox" id="chk-triggerbot"><span class="sw"></span></label>
+              <div class="sl"><div class="sh"><span class="sn">Temps de réaction</span><span class="sv" id="val-tb-delay">50ms</span></div><div class="trk-wrap"><input type="range" min="0" max="500" step="10" value="50" id="sl-tb-delay"></div></div>
+
+              <div class="st">No recoil <span class="modtag">TaC:Z</span></div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Activer</b><small>Compense le recul vertical en tirant</small></span><input type="checkbox" id="chk-norecoil"><span class="sw"></span></label>
+              <div class="sl"><div class="sh"><span class="sn">Force</span><span class="sv" id="val-norecoil">1.0</span></div><div class="trk-wrap"><input type="range" min="0" max="1" step="0.05" value="1" id="sl-norecoil"></div></div>
+
+              <div class="st">No knockback <span class="modtag">exp.</span></div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Activer</b><small>Atténue le recul quand on te tire dessus (dépend du serveur)</small></span><input type="checkbox" id="chk-antikb"><span class="sw"></span></label>
+              <div class="sl"><div class="sh"><span class="sn">Force</span><span class="sv" id="val-antikb">1.0</span></div><div class="trk-wrap"><input type="range" min="0" max="1" step="0.05" value="1" id="sl-antikb"></div></div>
+            </div>
+          </div>
+
+          <!-- ============ MOUVEMENT ============ -->
+          <div class="cat-panel" data-panel="mouvement">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-run"/></svg></div><div><h2>Mouvement</h2><p>Freecam, VClip & utilitaires</p></div></div>
+
+              <div class="st">Freecam</div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-cam"/></svg></span><span class="fm"><b>Activer</b><small>F4 en jeu</small></span><input type="checkbox" id="chk-freecam"><span class="sw"></span></label>
+              <div class="sl"><div class="sh"><span class="sn">Vitesse</span><span class="sv" id="val-fc-speed">1.0</span></div><div class="trk-wrap"><input type="range" min="0.1" max="5" step="0.1" value="1.0" id="sl-fc-speed"></div></div>
+
+              <div class="st">Déplacement</div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-run"/></svg></span><span class="fm"><b>Step</b><small>Monte les blocs d'1 de haut sans sauter</small></span><input type="checkbox" id="chk-step"><span class="sw"></span></label>
+
+              <div class="st">Auto-clicker</div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-target"/></svg></span><span class="fm"><b>Activer</b><small>Clique tout seul tant que tu maintiens clic gauche</small></span><input type="checkbox" id="chk-autoclick"><span class="sw"></span></label>
+              <div class="sl"><div class="sh"><span class="sn">Vitesse (CPS)</span><span class="sv" id="val-autoclick-cps">10</span></div><div class="trk-wrap"><input type="range" min="1" max="20" step="1" value="10" id="sl-autoclick-cps"></div></div>
+
+              <div class="st">VClip</div>
+              <div class="sl"><div class="sh"><span class="sn">Distance</span><span class="sv" id="val-vclip-dist">2</span></div><div class="trk-wrap"><input type="range" min="1" max="10" step="0.5" value="2" id="sl-vclip-dist"></div></div>
+              <div class="btn-row">
+                <button class="act-btn" id="btn-vclip-up"><svg class="ic"><use href="#i-clip"/></svg> Monter</button>
+                <button class="act-btn" id="btn-vclip-down"><svg class="ic"><use href="#i-clip"/></svg> Descendre</button>
+              </div>
+              <div class="selrow">
+                <div class="selg"><span>Touche monter</span><select id="key-vclip-up"></select></div>
+                <div class="selg"><span>Touche descendre</span><select id="key-vclip-down"></select></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ MONDE ============ -->
+          <div class="cat-panel" data-panel="monde">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-cube"/></svg></div><div><h2>Monde</h2><p>ESP d'environnement</p></div></div>
+
+              <div class="st">ESP environnement</div>
+              <div class="grid2">
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-box"/></svg></span><span class="fm"><b>Mob ESP</b></span><input type="checkbox" id="chk-mobs"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-speaker"/></svg></span><span class="fm"><b>Sound radar</b><small>Détection sonore 360°</small></span><input type="checkbox" id="chk-sound-radar"><span class="sw"></span></label>
+                <label class="ft"><span class="fi"><svg class="ic"><use href="#i-cube"/></svg></span><span class="fm"><b>Fullbright</b><small>⚠️ Visible à la capture / stream</small></span><input type="checkbox" id="chk-fullbright"><span class="sw"></span></label>
+              </div>
+              <div class="sl"><div class="sh"><span class="sn">Radar range</span><span class="sv" id="val-radar-range">30</span></div><div class="trk-wrap"><input type="range" min="5" max="100" value="30" id="sl-radar-range"></div></div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-eye"/></svg></span><span class="fm"><b>Alerte derrière toi</b><small>Flèche en bas quand un joueur est dans ton dos</small></span><input type="checkbox" id="chk-backwarn"><span class="sw"></span></label>
+              <div class="sl"><div class="sh"><span class="sn">Portée alerte dos</span><span class="sv" id="val-backwarn-range">8 m</span></div><div class="trk-wrap"><input type="range" min="2" max="30" value="8" id="sl-backwarn-range"></div></div>
+            </div>
+          </div>
+
+          <!-- ============ LOOT ESP ============ -->
+          <div class="cat-panel" data-panel="loot">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-box"/></svg></div><div><h2>Loot ESP</h2><p>Surbrillance des caisses, airdrops &amp; conteneurs à travers les murs</p></div></div>
+
+              <div class="bp-bar">
+                <input type="text" id="bp-search" placeholder="Rechercher un bloc…">
+                <span class="bp-count" id="bp-count">0 sélectionné</span>
+              </div>
+
+              <div class="bp-layout">
+                <div class="bp-list" id="bp-list"></div>
+                <div class="bp-view">
+                  <div class="bp-stage" id="bp-stage"><div class="bp-stage-empty">Survole un bloc pour l'aperçu 3D</div></div>
+                  <div class="bp-vn" id="bp-vn">—</div>
+                  <div class="bp-vid" id="bp-vid"></div>
+                  <label class="bp-vchk"><input type="checkbox" id="bp-vchk" disabled> Afficher ce bloc</label>
+                  <div class="bp-vhint">Survole un bloc dans la liste pour le voir en 3D, puis coche-le pour l'activer dans l'ESP.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ APPARENCE ============ -->
+          <div class="cat-panel" data-panel="apparence">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-palette"/></svg></div><div><h2>Apparence</h2><p>Couleur du thème</p></div></div>
+              <div class="st">Couleur d'accent</div>
+              <div class="theme-grid" id="theme-grid"></div>
+              <div class="theme-note">La couleur choisie s'applique à toute l'interface.</div>
+            </div>
+          </div>
+
+          <!-- ============ SECURITE ============ -->
+          <div class="cat-panel" data-panel="securite">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-shield"/></svg></div><div><h2>Sécurité</h2><p>Anti-détection & discrétion</p></div></div>
+              <div class="st">Anti-détection</div>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-shield"/></svg></span><span class="fm"><b>Anti-capture</b><small>Invisible en screenshare / OBS</small></span><input type="checkbox" id="chk-anticap" checked><span class="sw"></span></label>
+              <label class="ft"><span class="fi"><svg class="ic"><use href="#i-tag"/></svg></span><span class="fm"><b>Titre fenêtre random</b><small>Masque le nom de la fenêtre</small></span><input type="checkbox" id="chk-random-title"><span class="sw"></span></label>
+            </div>
+          </div>
+
+          <!-- ============ CONFIG ============ -->
+          <div class="cat-panel" data-panel="config">
+            <div class="ctrl wide">
+              <div class="ph"><div class="phi"><svg class="ic"><use href="#i-gear"/></svg></div><div><h2>Config</h2><p>Profils, amis & raccourcis</p></div></div>
+
+              <div class="st">Profils</div>
+              <div class="profile-row" id="profile-list"></div>
+              <div class="inline-row">
+                <input type="text" id="profile-name" placeholder="Nom du profil...">
+                <button class="act-btn" id="btn-save-profile"><svg class="ic"><use href="#i-save"/></svg> Sauver</button>
+              </div>
+
+              <div class="st">Amis / Team</div>
+              <div class="hint-line">Les amis s'affichent en bleu et l'aimbot les ignore</div>
+              <div class="inline-row">
+                <input type="text" id="friend-input" placeholder="Pseudo joueur...">
+                <button class="act-btn" id="btn-add-friend"><svg class="ic"><use href="#i-plus"/></svg> Ajouter</button>
+              </div>
+              <div id="friend-list" class="friend-list"></div>
+              <div class="colors" style="margin-top:12px">
+                <div class="col-item"><input type="color" id="col-team-enemy" value="#FF3333"><span>Ennemi</span></div>
+                <div class="col-item"><input type="color" id="col-team-ally" value="#44AAFF"><span>Allié</span></div>
+              </div>
+
+              <div class="st">Touches</div>
+              <div class="selrow">
+                <div class="selg"><span>Boxes</span><select id="key-boxes"></select></div>
+                <div class="selg"><span>Tracers</span><select id="key-tracers"></select></div>
+              </div>
+              <div class="selg" style="margin-top:8px"><span>Panic key</span>
+                <select id="sel-panic-key">
+                  <option value="">Désactivé</option><option value="F6">F6</option><option value="F7">F7</option><option value="F8">F8</option><option value="F9" selected>F9</option><option value="F10">F10</option><option value="F11">F11</option><option value="Insert">Insert</option><option value="End">End</option>
+                </select>
+              </div>
+
+              <div class="st">Raccourcis modules</div>
+              <div class="hint-line">Une touche pour activer/désactiver chaque module en jeu. Aucune par défaut.</div>
+              <div class="selrow" id="module-keys-grid"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="block-models.js"></script>
+  <script src="block-preview.js"></script>
+  <script src="esp-blocks.js"></script>
+  <script src="api-shim.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

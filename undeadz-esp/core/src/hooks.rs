@@ -22,7 +22,7 @@ use windows::Win32::Foundation::BOOL;
 use windows::Win32::Graphics::Gdi::HDC;
 use windows::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
 
-use crate::gl_overlay;
+use crate::{features, udp_out};
 
 type WglSwapBuffersFn = unsafe extern "system" fn(HDC) -> BOOL;
 
@@ -46,10 +46,10 @@ pub fn install_wgl_swap_hook() -> Result<(), String> {
 }
 
 unsafe extern "system" fn hooked_swap(hdc: HDC) -> BOOL {
-    // On tick + draw dans tous les cas : chaque feature teste CONFIG elle-meme.
-    // Garde a deja queued son blit avant qu'on arrive ici, donc le screenshot
-    // reste propre meme avec toutes les features ON.
-    let _ = std::panic::catch_unwind(|| gl_overlay::draw_overlay());
+    // Combat features (aimbot/killaura) sur le main thread via JNI.
+    let _ = std::panic::catch_unwind(features::tick_combat);
+    // Envoi UDP des positions ESP projetees pour l'overlay Tauri.
+    let _ = std::panic::catch_unwind(udp_out::tick_send);
     let d = DETOUR.get().expect("DETOUR non initialise");
     d.call(hdc)
 }
