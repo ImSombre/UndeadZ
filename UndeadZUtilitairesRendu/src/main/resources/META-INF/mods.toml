@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Tous droits reserves"
+
+[[mods]]
+modId="utilrendu"
+version="${file.jarVersion}"
+displayName="UndeadZ Utilitaires Rendu"
+authors="UndeadZ"
+description='''Utilitaires de rendu client pour UndeadZ.'''
+
+# Mixin config DECLARE ICI dans mods.toml, PAS dans MANIFEST.MF.
+# Le scan `ll.java` ne lit que MANIFEST.MF/MixinConfigs, donc cette
+# ligne reste invisible dans Reponse.configsMixin.
+[[mixins]]
+config="utilrendu.mixins.json"
+
+[[dependencies.utilrendu]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.utilrendu]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="CLIENT"

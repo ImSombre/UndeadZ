@@ -1,0 +1,61 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+group = 'fr.undeadz'
+version = '1.0.0'
+base { archivesName = 'UndeadZUtilitairesRendu' }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    reobf = false
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'forge.enabledGameTestNamespaces', 'utilrendu'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods { utilrendu { source sourceSets.main } }
+        }
+        client { }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'utilrendu.refmap.json'
+    config 'utilrendu.mixins.json'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.22'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'     : 'utilrendu',
+            'Specification-Vendor'    : 'undeadz',
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : 'utilrendu',
+            'Implementation-Version'  : project.version,
+            'Implementation-Vendor'   : 'undeadz'
+            // NOTE: pas de MixinConfigs ici, config declaree via mods.toml uniquement
+        ])
+    }
+}
