@@ -8,3 +8,7 @@ UndeadZUtilitairesRendu/build/
 UndeadZUtilitairesRendu/run/
 UndeadZUtilitairesRendu/.gradle/
 UndeadZUtilitairesRendu/gradle/
+
+# Rust build artifacts
+undeadz-esp/target/
+undeadz-esp/**/Cargo.lock
