@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>UndeadZ ESP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>undeadz-esp</span>
+      <span class="ver">v4.0</span>
+    </div>
+    <div class="status" id="status">deconnecte</div>
+  </header>
+
+  <section class="actions">
+    <button id="launch" class="primary">Lancer l'injection</button>
+  </section>
+
+  <section class="panel">
+    <h3>Visuels</h3>
+    <div class="row">
+      <label><input type="checkbox" data-toggle="esp"/> ESP boxes</label>
+      <label><input type="checkbox" data-toggle="tracers"/> Tracers</label>
+    </div>
+
+    <h3>Combat</h3>
+    <div class="row">
+      <label><input type="checkbox" data-toggle="aimbot"/> Aimbot</label>
+      <label><input type="checkbox" data-toggle="killaura"/> KillAura</label>
+    </div>
+
+    <h3>Combat avance <span class="tag-stub">non-implemente</span></h3>
+    <div class="row muted">
+      <label><input type="checkbox" data-toggle="silent_aim"/> Silent Aim</label>
+      <label><input type="checkbox" data-toggle="reach"/> Reach</label>
+    </div>
+
+    <h3>Mouvement <span class="tag-stub">non-implemente</span></h3>
+    <div class="row muted">
+      <label><input type="checkbox" data-toggle="nofall"/> NoFall</label>
+      <label><input type="checkbox" data-toggle="fastplace"/> FastPlace</label>
+    </div>
+
+    <h3>Reglages</h3>
+    <div class="slider">
+      <div class="slider-label"><span>Portee attaque</span><span id="attack_range_x10-val">3.0</span></div>
+      <input type="range" min="10" max="100" step="1" data-set="attack_range_x10" value="30" />
+    </div>
+    <div class="slider">
+      <div class="slider-label"><span>FOV aimbot</span><span id="aim_fov_deg-val">45°</span></div>
+      <input type="range" min="1" max="180" step="1" data-set="aim_fov_deg" value="45" />
+    </div>
+    <div class="slider">
+      <div class="slider-label"><span>Fluidite aimbot</span><span id="aim_smooth-val">60%</span></div>
+      <input type="range" min="1" max="100" step="1" data-set="aim_smooth" value="60" />
+    </div>
+    <div class="slider">
+      <div class="slider-label"><span>Portee ESP (blocs)</span><span id="esp_range-val">128</span></div>
+      <input type="range" min="16" max="512" step="1" data-set="esp_range" value="128" />
+    </div>
+    <div class="slider">
+      <div class="slider-label"><span>Cooldown aura (ticks)</span><span id="aura_ticks-val">10</span></div>
+      <input type="range" min="1" max="40" step="1" data-set="aura_ticks" value="10" />
+    </div>
+  </section>
+
+  <footer>
+    <div class="log" id="log">pret. lance l'injection pour te connecter.</div>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

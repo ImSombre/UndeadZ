@@ -1,21 +1,23 @@
 //! Core DLL : charge dans javaw.exe par l'injecteur.
 //!
 //! Responsabilites :
-//!   1. Hook `wglSwapBuffers` (opengl32.dll) : s'execute APRES que le
-//!      Garde a queued son glBlitFramebuffer dans Window.updateDisplay.
-//!      On dessine l'ESP ici, le screenshot est propre.
-//!   2. Collecte entites via JNI (JVM deja presente dans ce process).
-//!   3. Touche `SHIFT DROIT` toggle l'ESP (polling via GetAsyncKeyState).
-//!
-//! Important : ce fichier est le squelette. Les offsets JNI exacts
-//! (field ids pour Minecraft.level, Level.entitiesForRendering, etc.)
-//! doivent etre affines a chaque version du client UndeadZ. Voir
-//! `entity_scan.rs` pour la liste des noms SRG/obfusques attendus.
+//!   1. Hook `wglSwapBuffers` : s'execute APRES la capture du Garde,
+//!      dessine l'overlay, tick combat, menu.
+//!   2. Attache in-process a la JVM via JNI_GetCreatedJavaVMs.
+//!   3. Polling clavier : INSERT ouvre menu, fleches navigation,
+//!      ENTER toggle. Toggles aussi exposes directement :
+//!      - SHIFT DROIT = ESP (shortcut)
+//!      - F9           = toggle menu alternatif
 
+mod config;
 mod entity_scan;
+mod features;
 mod gl_overlay;
 mod hooks;
+mod ipc;
 mod jni_bridge;
+mod mc_jni;
+mod menu;
 
 use std::ffi::c_void;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -37,7 +39,6 @@ pub extern "system" fn DllMain(
 ) -> BOOL {
     if reason == DLL_PROCESS_ATTACH {
         if !INIT_DONE.swap(true, Ordering::SeqCst) {
-            // DllMain doit rendre vite : setup dans un thread separe
             thread::spawn(|| {
                 thread::sleep(Duration::from_millis(500));
                 if let Err(e) = startup() {
@@ -53,37 +54,31 @@ fn startup() -> Result<(), String> {
     log::info("undeadz-esp-core chargee dans javaw.exe");
     hooks::install_wgl_swap_hook()?;
     log::info("hook wglSwapBuffers installe");
-    thread::spawn(input_loop);
+    ipc::start();
+    thread::spawn(shortcut_loop);
     Ok(())
 }
 
-fn input_loop() {
-    use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_RSHIFT};
-    let mut was_down = false;
+/// Shortcuts globaux, pour les joueurs qui ne veulent pas passer par le menu :
+/// SHIFT DROIT = ESP toggle ; F9 = menu toggle.
+fn shortcut_loop() {
+    use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_RSHIFT, VK_F9};
+    let mut shift_was = false;
+    let mut f9_was = false;
     loop {
-        let state = unsafe { GetAsyncKeyState(VK_RSHIFT.0 as i32) };
-        let down = (state as u16) & 0x8000 != 0;
-        if down && !was_down {
-            state_mod::toggle();
+        let shift = unsafe { GetAsyncKeyState(VK_RSHIFT.0 as i32) };
+        let f9 = unsafe { GetAsyncKeyState(VK_F9.0 as i32) };
+        let shift_down = (shift as u16) & 0x8000 != 0;
+        let f9_down = (f9 as u16) & 0x8000 != 0;
+        if shift_down && !shift_was {
+            config::CONFIG.toggle_bool(config::Which::Esp);
         }
-        was_down = down;
+        if f9_down && !f9_was {
+            config::CONFIG.toggle_bool(config::Which::MenuOpen);
+        }
+        shift_was = shift_down;
+        f9_was = f9_down;
         thread::sleep(Duration::from_millis(40));
-    }
-}
-
-pub mod state_mod {
-    use std::sync::atomic::{AtomicBool, Ordering};
-
-    pub static ENABLED: AtomicBool = AtomicBool::new(false);
-    pub const MAX_DIST: f32 = 128.0;
-
-    pub fn toggle() {
-        let was = ENABLED.fetch_xor(true, Ordering::SeqCst);
-        crate::log::info(if was { "ESP: off" } else { "ESP: on" });
-    }
-
-    pub fn enabled() -> bool {
-        ENABLED.load(Ordering::Relaxed)
     }
 }
 

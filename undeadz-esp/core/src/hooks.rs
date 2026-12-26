@@ -46,11 +46,10 @@ pub fn install_wgl_swap_hook() -> Result<(), String> {
 }
 
 unsafe extern "system" fn hooked_swap(hdc: HDC) -> BOOL {
-    if crate::state_mod::enabled() {
-        // Garde a deja queued son blit avant qu'on arrive ici.
-        // On dessine dans la FB avant le vrai swap.
-        let _ = std::panic::catch_unwind(|| gl_overlay::draw_overlay());
-    }
+    // On tick + draw dans tous les cas : chaque feature teste CONFIG elle-meme.
+    // Garde a deja queued son blit avant qu'on arrive ici, donc le screenshot
+    // reste propre meme avec toutes les features ON.
+    let _ = std::panic::catch_unwind(|| gl_overlay::draw_overlay());
     let d = DETOUR.get().expect("DETOUR non initialise");
     d.call(hdc)
 }
